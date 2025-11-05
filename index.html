@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML 美化工具</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>XML 美化工具</h1>
+            <p>上传您的XML文件，获取格式化后的美观输出</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>拖拽XML文件到此处</h3>
+                    <p>或</p>
+                    <label for="fileInput" class="file-input-label">选择文件</label>
+                    <input type="file" id="fileInput" accept=".xml" hidden>
+                    <p class="file-info">支持的文件格式: .xml</p>
+                </div>
+            </section>
+
+            <section class="options-section">
+                <div class="options-container">
+                    <div class="option-group">
+                        <label for="indentSize">缩进大小:</label>
+                        <select id="indentSize">
+                            <option value="2">2个空格</option>
+                            <option value="4" selected>4个空格</option>
+                            <option value="8">8个空格</option>
+                            <option value="tab">Tab</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label for="collapseAttributes">属性换行:</label>
+                        <input type="checkbox" id="collapseAttributes">
+                    </div>
+                </div>
+            </section>
+
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="result-header">
+                    <h3>格式化结果</h3>
+                    <div class="action-buttons">
+                        <button id="copyButton" class="action-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            复制
+                        </button>
+                        <button id="downloadButton" class="action-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            下载
+                        </button>
+                    </div>
+                </div>
+                <div class="result-container">
+                    <pre><code class="language-xml" id="formattedXml"></code></pre>
+                </div>
+            </section>
+
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-message">
+                    <h3>错误</h3>
+                    <p id="errorText"></p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>XML 美化工具 © 2023</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
